@@ -104,7 +104,6 @@ export default function Index({users, filters, stats}: UsersIndexProps & { users
     <AppSidebarLayout breadcrumbs={breadcrumbs}>
       <Head title="Users Management" />
         <div className="flex h-full flex-1 flex-col gap-4 p-4">
-          {/* Header */}
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-semibold text-gray-800 dark:text-white">
@@ -116,7 +115,6 @@ export default function Index({users, filters, stats}: UsersIndexProps & { users
             </div>
           </div>
 
-          {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
