@@ -1,0 +1,18 @@
+import { Head } from '@inertiajs/react';
+import AppSidebarLayout from '@/layouts/app/app-sidebar-layout';
+import { BreadcrumbItem } from '@/types';
+
+
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    title: 'Bookings',
+    href: '/admin/bookings',
+  },
+];
+export default function Index(){
+  return (
+    <AppSidebarLayout breadcrumbs={breadcrumbs}>
+      <Head title="Bookings Management" />
+    </AppSidebarLayout>
+  )
+}
