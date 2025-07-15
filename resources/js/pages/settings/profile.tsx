@@ -119,8 +119,15 @@ export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: 
                         </div>
                     </form>
                 </div>
-
-                <DeleteUser />
+              {
+                auth.user.role === 'admin' ? (
+                  <></>
+                  )
+                  :
+                  (
+                    <DeleteUser />
+                  )
+                }
             </SettingsLayout>
         </AppLayout>
     );
