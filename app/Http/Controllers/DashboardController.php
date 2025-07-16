@@ -24,7 +24,7 @@ class DashboardController extends Controller
     private function userDashboard()
     {
         $user = auth()->user();
-        
+
         $stats = [
             'total_practices' => $user->practices()->count(),
             'active_bookings' => $user->bookings()->whereIn('status', ['pending', 'confirmed'])->count(),
@@ -37,7 +37,7 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return Inertia::render('dashboard', [
+        return Inertia::render('Users/Dashboard/dashboard', [
             'stats' => $stats,
             'recentBookings' => $recentBookings,
             'user' => $user,
@@ -63,7 +63,7 @@ class DashboardController extends Controller
             ->take(10)
             ->get();
 
-        return Inertia::render('Dashboard/Admin', [
+        return Inertia::render('Admin/Dashboard/Admin', [
             'stats' => $stats,
             'recentBookings' => $recentBookings,
             'recent_users' => $recent_users,
