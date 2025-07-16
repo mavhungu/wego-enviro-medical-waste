@@ -152,12 +152,11 @@ export default function Admin({ stats, recentBookings, recent_users }: AdminDash
                       <h3 className="text-lg font-medium text-gray-900">Recent Bookings</h3>
                       <p className="text-sm text-gray-500">Manage your practice procedures</p>
                     </div>
-                    <Link
-                      href={route('bookings.index')}
-                      className="inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm sm:text-sm sm:px-2 sm:py-1  hover:bg-blue-700"
-                    >
-                      View All
-                    </Link>
+                    <Button asChild>
+                      <Link href={route('admin.bookings.index')} className={buttonVariants({ variant: 'bookingGradient' })} aria-label="View all bookings">
+                        View All
+                      </Link>
+                    </Button>
                   </div>
                     <div className="mt-4">
                       {recentBookings.length > 0 ? (
@@ -190,12 +189,11 @@ export default function Admin({ stats, recentBookings, recent_users }: AdminDash
                       <h3 className="text-lg font-medium text-gray-900">Recent Users</h3>
                       <p className="text-sm text-gray-500">Track waste collection requests</p>
                     </div>
-                    <Link
-                      href={route('admin.users.index')}
-                      className="inline-flex items-center rounded-md border border-transparent bg-green-600 px-4 py-2 text-sm font-medium text-white shadow-sm sm:text-sm sm:px-2 sm:py-1 hover:bg-green-700"
-                    >
-                      View All
-                    </Link>
+                      <Button asChild>
+                        <Link href={route('admin.users.index')} className={buttonVariants({ variant: 'userGradient' })}>
+                          View All
+                        </Link>
+                      </Button>
                   </div>
                   <div className="mt-4">
                     {recent_users.length > 0 ? (
