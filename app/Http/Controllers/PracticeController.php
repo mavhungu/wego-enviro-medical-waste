@@ -14,14 +14,14 @@ class PracticeController extends Controller
             ->withCount('bookings')
             ->paginate(10);
 
-        return Inertia::render('Practices/Index', [
+        return Inertia::render('Users/Practices/Index', [
             'practices' => $practices,
         ]);
     }
 
     public function create()
     {
-        return Inertia::render('Practices/Create');
+        return Inertia::render('Users/Practices/Create');
     }
 
     public function store(Request $request)
@@ -51,7 +51,7 @@ class PracticeController extends Controller
             $query->orderBy('created_at', 'desc');
         }]);
 
-        return Inertia::render('Practices/Show', [
+        return Inertia::render('Users/Practices/Show', [
             'practice' => $practice,
         ]);
     }
@@ -60,7 +60,7 @@ class PracticeController extends Controller
     {
         //$this->authorize('update', $practice);
 
-        return Inertia::render('Practices/Edit', [
+        return Inertia::render('Users/Practices/Edit', [
             'practice' => $practice,
         ]);
     }

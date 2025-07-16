@@ -16,7 +16,7 @@ class BookingController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
-        return Inertia::render('Bookings/Index', [
+        return Inertia::render('Users/Bookings/Index', [
             'bookings' => $bookings,
         ]);
     }
@@ -27,7 +27,7 @@ class BookingController extends Controller
             ->where('is_active', true)
             ->get(['id', 'name', 'address']);
 
-        return Inertia::render('Bookings/Create', [
+        return Inertia::render('Users/Bookings/Create', [
             'practices' => $practices,
         ]);
     }
@@ -62,7 +62,7 @@ class BookingController extends Controller
 
         $booking->load('practice');
 
-        return Inertia::render('Bookings/Show', [
+        return Inertia::render('Users/Bookings/Show', [
             'booking' => $booking,
         ]);
     }
@@ -80,7 +80,7 @@ class BookingController extends Controller
             ->where('is_active', true)
             ->get(['id', 'name', 'address']);
 
-        return Inertia::render('Bookings/Edit', [
+        return Inertia::render('Users/Bookings/Edit', [
             'booking' => $booking,
             'practices' => $practices,
         ]);
