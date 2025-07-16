@@ -1,6 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import AppSidebarLayout from '@/layouts/app/app-sidebar-layout';
-import { BreadcrumbItem, Practice, User } from '@/types';
+import { BreadcrumbItem, Practice } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   ArrowDown,
@@ -250,12 +250,12 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
                       <TableCell>{formatDate(practice.created_at)}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <Link href={route('admin.users.show', practice.id)}>
+                          <Link href={route('admin.practices.show', practice.id)}>
                             <Button variant="ghost" size="sm">
                               <Eye className="w-4 h-4" />
                             </Button>
                           </Link>
-                          <Link href={route('admin.users.edit', practice.id)}>
+                          <Link href={route('admin.practices.edit', practice.id)}>
                             <Button variant="ghost" size="sm">
                               <Edit className="w-4 h-4" />
                             </Button>

@@ -46,6 +46,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
             <Input
               id="email"
               type="email"
+              className={'border-white focus:border-gray-400'}
               required
               autoFocus
               tabIndex={1}
@@ -70,6 +71,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
               id="password"
               type="password"
               required
+              className={'border-white focus:border-gray-400'}
               tabIndex={2}
               autoComplete="current-password"
               value={data.password}
@@ -80,11 +82,11 @@ export default function Login({ status, canResetPassword }: LoginProps) {
           </div>
 
           <div className="flex items-center space-x-3">
-            <Checkbox id="remember" name="remember" checked={data.remember} onClick={() => setData('remember', !data.remember)} tabIndex={3} />
+            <Checkbox id="remember" name="remember" className={'border-white'} checked={data.remember} onClick={() => setData('remember', !data.remember)} tabIndex={3} />
             <Label htmlFor="remember">Remember me</Label>
           </div>
 
-          <Button type="submit" className="mt-4 w-full" tabIndex={4} disabled={processing}>
+          <Button type="submit" className="mt-4 w-full hover:cursor-pointer" tabIndex={4} disabled={processing}>
             {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
             Log in
           </Button>

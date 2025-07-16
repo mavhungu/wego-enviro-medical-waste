@@ -42,11 +42,12 @@ class PracticeController extends Controller {
     $practices = $query->paginate(15);
 
     return Inertia::render('Admin/Practices/Index',[
-      'practices' => $practices
+      'practices' => $practices,
+      'filters' => $request->only(['search', 'status', 'sort', 'direction']),
     ]);
   }
   public function create(){
-    $users = User::select('id', 'name', 'email')->get();
+    $users = Practice::select('id', 'name', 'email')->get();
     return Inertia::render('Admin/Practices/Create',['users'=>$users]);
   }
 
@@ -82,8 +83,8 @@ class PracticeController extends Controller {
   }
 
   public function edit(Practice $practice){
-    $users = User::select('id', 'name', 'email')->get();
-    return render::Inertia('Admin/Practices/Edit', [
+    $users = Practice::select('id', 'name', 'email')->get();
+    return Inertia::render('Admin/Practices/Edit', [
       'practice', 'users'
     ]);
   }

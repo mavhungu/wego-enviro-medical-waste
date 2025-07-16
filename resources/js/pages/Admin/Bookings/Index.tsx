@@ -13,6 +13,9 @@ export default function Index(){
   return (
     <AppSidebarLayout breadcrumbs={breadcrumbs}>
       <Head title="Bookings Management" />
+        <div className="flex h-full flex-1 flex-col gap-4 p-4">
+
+        </div>
     </AppSidebarLayout>
   )
 }

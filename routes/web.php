@@ -23,8 +23,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Admin routes
     Route::prefix('admin')->name('admin.')->middleware(['auth','admin'])->group(function () {
         Route::resource('users', AdminUserController::class)->except(['create', 'store']);
-        Route::resource('bookings', AdminBookingController::class)->only(['index', 'show']);
-        Route::resource('practices',AdminPracticeController::class)->only(['index','show']);
+        Route::resource('bookings', AdminBookingController::class)->only(['index', 'show', 'edit', 'delete']);
+        Route::resource('practices',AdminPracticeController::class)->only(['index','show', 'edit', 'delete']);
         Route::patch('bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.update-status');
     });
 });

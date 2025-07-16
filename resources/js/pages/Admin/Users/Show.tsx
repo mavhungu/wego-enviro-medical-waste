@@ -26,17 +26,17 @@ interface UserShowProps {
     practices: Array<{
       id: number;
       name: string;
-      specialty: string;
+      type: string;
       created_at: string;
     }>;
     bookings: Array<{
       id: number;
       status: string;
-      booking_date: string;
+      pickup_date: string;
       created_at: string;
       practice: {
         name: string;
-        specialty: string;
+        type: string;
       };
     }>;
   };
@@ -154,7 +154,7 @@ export default function Show({user, stats}:UserShowProps){
                       </Badge>
                     </div>
 
-                    {/*{user.phone && (
+                    {user.phone && (
                       <div className="flex items-center gap-2">
                         <Phone className="w-4 h-4 text-gray-500" />
                         <span>{user.phone}</span>
@@ -166,7 +166,7 @@ export default function Show({user, stats}:UserShowProps){
                         <MapPin className="w-4 h-4 text-gray-500" />
                         <span>{user.address}</span>
                       </div>
-                    )}*/}
+                    )}
 
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-gray-500" />
@@ -240,7 +240,7 @@ export default function Show({user, stats}:UserShowProps){
                     {user.practices.map((practice) => (
                       <TableRow key={practice.id}>
                         <TableCell className="font-medium">{practice.name}</TableCell>
-                        <TableCell>{practice.specialty}</TableCell>
+                        <TableCell>{practice.type}</TableCell>
                         <TableCell>{formatDate(practice.created_at)}</TableCell>
                       </TableRow>
                     ))}
@@ -274,8 +274,8 @@ export default function Show({user, stats}:UserShowProps){
                     {user.bookings.map((booking) => (
                       <TableRow key={booking.id}>
                         <TableCell className="font-medium">{booking.practice.name}</TableCell>
-                        <TableCell>{booking.practice.specialty}</TableCell>
-                        <TableCell>{formatDate(booking.booking_date)}</TableCell>
+                        <TableCell>{booking.practice.type}</TableCell>
+                        <TableCell>{formatDate(booking.pickup_date)}</TableCell>
                         <TableCell>{getStatusBadge(booking.status)}</TableCell>
                         <TableCell>{formatDate(booking.created_at)}</TableCell>
                       </TableRow>

@@ -45,6 +45,7 @@ export default function Register() {
               autoFocus
               tabIndex={1}
               autoComplete="name"
+              className={'border-white focus:border-gray-400'}
               value={data.name}
               onChange={(e) => setData('name', e.target.value)}
               disabled={processing}
@@ -61,6 +62,7 @@ export default function Register() {
               required
               tabIndex={2}
               autoComplete="email"
+              className={'border-white focus:border-gray-400'}
               value={data.email}
               onChange={(e) => setData('email', e.target.value)}
               disabled={processing}
@@ -77,6 +79,7 @@ export default function Register() {
               required
               tabIndex={3}
               autoComplete="new-password"
+              className={'border-white focus:border-gray-400'}
               value={data.password}
               onChange={(e) => setData('password', e.target.value)}
               disabled={processing}
@@ -93,6 +96,7 @@ export default function Register() {
               required
               tabIndex={4}
               autoComplete="new-password"
+              className={'border-white focus:border-gray-400'}
               value={data.password_confirmation}
               onChange={(e) => setData('password_confirmation', e.target.value)}
               disabled={processing}
@@ -101,7 +105,7 @@ export default function Register() {
             <InputError message={errors.password_confirmation} />
           </div>
 
-          <Button type="submit" className="mt-2 w-full" tabIndex={5} disabled={processing}>
+          <Button type="submit" className="mt-2 w-full hover:cursor-pointer" tabIndex={5} disabled={processing}>
             {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
             Create account
           </Button>
