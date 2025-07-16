@@ -15,7 +15,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function Create(){
-  
+
   const { data, setData, post, processing, errors, reset } = useForm({
     name: '',
     registration_number: '',
@@ -39,7 +39,6 @@ export default function Create(){
         <h2 className="text-2xl font-semibold text-gray-800 dark:text-white mb-6">Add New Practice</h2>
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Practice Name */}
           <div>
             <Label htmlFor="practice_name">Practice Name</Label>
             <Input
@@ -52,7 +51,6 @@ export default function Create(){
             {errors.name && <p className="text-sm text-red-600">{errors.name}</p>}
           </div>
 
-          {/* Registration Number */}
           <div>
             <Label htmlFor="registration_number">Registration Number</Label>
             <Input
@@ -65,7 +63,6 @@ export default function Create(){
             {errors.registration_number && <p className="text-sm text-red-600">{errors.registration_number}</p>}
           </div>
 
-          {/* Address */}
           <div className="md:col-span-2">
             <Label htmlFor="address">Address</Label>
             <Textarea
@@ -78,7 +75,6 @@ export default function Create(){
             {errors.address && <p className="text-sm text-red-600">{errors.address}</p>}
           </div>
 
-          {/* Phone */}
           <div>
             <Label htmlFor="phone_number">Phone Number</Label>
             <Input
@@ -91,7 +87,6 @@ export default function Create(){
             {errors.phone && <p className="text-sm text-red-600">{errors.phone}</p>}
           </div>
 
-          {/* Email */}
           <div>
             <Label htmlFor="email">Email</Label>
             <Input
@@ -104,7 +99,6 @@ export default function Create(){
             {errors.email && <p className="text-sm text-red-600">{errors.email}</p>}
           </div>
 
-          {/* Type */}
           <div>
             <Label htmlFor="practice_type">Practice Type</Label>
             <Select
@@ -126,7 +120,6 @@ export default function Create(){
             {errors.type && <p className="text-sm text-red-600">{errors.type}</p>}
           </div>
 
-          {/* Status */}
           <div>
             <Label htmlFor="practice_status">Practice Status</Label>
             <Select
@@ -144,11 +137,10 @@ export default function Create(){
             {errors.practice_status && <p className="text-sm text-red-600">{errors.practice_status}</p>}
           </div>
 
-          {/* Submit Button */}
           <div className="md:col-span-2">
             <Button
               type="submit"
-              className="w-full md:w-auto bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700"
+              className="w-full md:w-auto custom-button-gradient hover:cursor-pointer"
               disabled={processing}
             >
               {processing ? 'Saving...' : 'Add Practice'}
@@ -156,7 +148,6 @@ export default function Create(){
           </div>
         </form>
       </div>
-        {/*</div>*/}
     </AppLayout>
   )
 }
