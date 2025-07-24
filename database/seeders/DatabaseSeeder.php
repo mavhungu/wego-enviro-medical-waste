@@ -20,24 +20,28 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-                // Create Admin User
+        // Create Admin User
         User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('password'),
+            'name' => 'Vhuthu',
+            'email' => 'admin@vhuthufund.com',
+            'password' => Hash::make('SecurePass123!'),
             'role' => 'admin',
             'is_active' => true,
         ]);
 
         // Create Test User
         User::create([
-            'name' => 'Test User',
-            'email' => 'user@example.com',
-            'password' => Hash::make('password'),
+            'name' => 'Rofhiwa',
+            'email' => 'info@rofhiwa.com',
+            'password' => Hash::make('%qwxdLT7'),
             'role' => 'user',
-            'phone' => '+1234567890',
-            'address' => '123 Main St, City, State',
+            'phone' => '+27786671901',
+            'address' => '123 Main St, Pretoria, 0002',
             'is_active' => true,
+        ]);
+
+        $this->call([
+            SystemSettingsSeeder::class,
         ]);
     }
 }

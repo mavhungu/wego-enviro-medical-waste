@@ -21,6 +21,8 @@ return new class extends Migration
             $table->string('address')->nullable();
             $table->enum('role', ['admin', 'user'])->default('user');
             $table->boolean('is_active')->default(true);
+            $table->timestamp('last_seen_at')->nullable();
+            $table->integer('active_users_today')->default(0);
             $table->rememberToken();
             $table->timestamps();
         });
