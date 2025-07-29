@@ -11,6 +11,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+    protected $appends = ['active_users_today'];
 
     /**
      * The attributes that are mass assignable.
@@ -60,5 +61,10 @@ class User extends Authenticatable
     public function isAdmin()
     {
         return $this->role === 'admin';
+    }
+
+    public function getActiveUsersTodayAttribute()
+    {
+        return User::whereDate('last_seen_at', today())->count();
     }
 }

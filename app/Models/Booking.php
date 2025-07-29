@@ -11,9 +11,9 @@ class Booking extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'practice_id', 'booking_reference', 'pickup_date', 
-        'pickup_time', 'waste_type', 'estimated_weight', 'special_instructions',
-        'status', 'notes'
+        'user_id', 'practice_id', 'booking_reference', 'tracking_number', 'pickup_date', 
+        'pickup_time', 'container_quantity', 'waste_type', 'estimated_weight', 'special_instructions',
+        'status', 'notes', 'confirmed_at', 'collected_at'
     ];
 
     protected $casts = [
@@ -30,6 +30,10 @@ class Booking extends Model
         
         static::creating(function ($booking) {
             $booking->booking_reference = 'MW-' . strtoupper(Str::random(8));
+            // Generate tracking number if not provided
+            if (empty($booking->tracking_number)) {
+                $booking->tracking_number = 'TRK-' . strtoupper(substr(md5(uniqid()), 0, 8));
+            }
         });
     }
 
