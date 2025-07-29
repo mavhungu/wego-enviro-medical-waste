@@ -19,7 +19,8 @@ import {
   FileText,
   MessageSquare,
   Bell,
-  Activity
+  Activity,
+  LockKeyhole
 } from 'lucide-react';
 
 export function cn(...inputs: ClassValue[]) {
@@ -64,17 +65,17 @@ export const getMainNavItems = (userRole: string): NavGroup[] => {
         items: [
           {
             title: "Pending Bookings",
-            href: "/admin/bookings/pending",
+            href: "/admin/bookings/status/pending",
             icon: Clock
           },
           {
             title: "Confirmed Bookings",
-            href: "/admin/bookings/confirmed",
+            href: "/admin/bookings/status/confirmed",
             icon: CheckCircle
           },
           {
             title: "Cancelled Bookings",
-            href: "/admin/bookings/cancelled",
+            href: "/admin/bookings/status/cancelled",
             icon: XCircle
           }
         ]
@@ -84,7 +85,7 @@ export const getMainNavItems = (userRole: string): NavGroup[] => {
         items: [
           {
             title: "Reports",
-            href: "/admin/reports",
+            href: "/admin/analytics/reports",
             icon: BarChart3
           },
           {
@@ -99,17 +100,22 @@ export const getMainNavItems = (userRole: string): NavGroup[] => {
         items: [
           {
             title: "Settings",
-            href: "/admin/settings",
+            href: "/admin/system/settings",
             icon: Settings
           },
           {
+            title: "Settings",
+            href: "/admin/system/ronewa",
+            icon: LockKeyhole
+          },
+          {
             title: "Audit Logs",
-            href: "/admin/audit",
+            href: "/admin/system/audit-logs",
             icon: Shield
           },
           {
             title: "Support",
-            href: "/admin/support",
+            href: "/admin/system/support",
             icon: HelpCircle
           }
         ]
@@ -194,12 +200,12 @@ export const getMainNavItems = (userRole: string): NavGroup[] => {
       items: [
         {
           title: "Profile",
-          href: "/profile",
+          href: "/settings/profile",
           icon: User
         },
         {
           title: "Settings",
-          href: "/settings",
+          href: "/settings/appearance",
           icon: Settings
         },
         {
