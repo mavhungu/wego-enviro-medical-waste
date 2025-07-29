@@ -1,10 +1,14 @@
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { Separator } from '@/components/ui/separator';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import AppLayout from '@/layouts/app-layout';
 import { BreadcrumbItem } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
-import { Edit, Eye, Plus, Trash2 } from 'lucide-react';
+import { Edit, Eye, Plus, Trash2, MoreHorizontal, Calendar, Clock, Package, Weight } from 'lucide-react';
 import { useState } from 'react';
 
 interface Practice {
@@ -28,18 +32,10 @@ interface Booking {
 interface PageProps {
   bookings: {
     data: Booking[];
-    links: any[];
-    meta: any;
+    links: [];
+    meta: string;
   };
 }
-
-const statusColors = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  confirmed: 'bg-blue-100 text-blue-800',
-  in_progress: 'bg-purple-100 text-purple-800',
-  completed: 'bg-green-100 text-green-800',
-  cancelled: 'bg-red-100 text-red-800',
-};
 
 const wasteTypeLabels = {
   infectious: 'Infectious',
@@ -60,115 +56,203 @@ export default function Index({ bookings }: PageProps) {
   const [processingId, setProcessingId] = useState<number | null>(null);
 
   const handleDelete = (id: number) => {
-    if (confirm('Are you sure you want to cancel this booking?')) {
-      setProcessingId(id);
-      router.delete(`/bookings/${id}`, {
-        onFinish: () => setProcessingId(null),
-      });
-    }
+    setProcessingId(id);
+    router.delete(`/bookings/${id}`, {
+      onFinish: () => setProcessingId(null),
+    });
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusVariant = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100';
+        return 'secondary';
       case 'completed':
-        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100';
+        return 'default';
       case 'cancelled':
-        return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100';
+        return 'destructive';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100';
+        return 'outline';
     }
   };
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
       <Head title="Bookings" />
-        <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 text-[#1b1b18] dark:bg-[#0a0a0a]">
-          <div className="flex items-center justify-between">
-            <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">My Bookings</h1>
-            <div>
-              <Button asChild>
-                <Link className={buttonVariants({ variant: 'outline' })} href={route('bookings.create')}>
-                  <Plus />
-                  Create Collection
-                </Link>
-              </Button>
-            </div>
+      <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-xl font-bold tracking-tight sm:text-2xl">My Bookings</h1>
+            <p className="text-muted-foreground">
+              Manage your medical waste collection bookings
+            </p>
           </div>
+          <div>
+            <Button asChild>
+              <Link href={route('bookings.create')}>
+                <Plus className="mr-2 h-4 w-4" />
+                Create Collection
+              </Link>
+            </Button>
+          </div>
+        </div>
 
-          {bookings.data.length === 0 ? (
-            <div className="py-12 text-center">
-              <p className="text-lg text-gray-500">No bookings found.</p>
-              <Button onClick={() => router.get('/bookings/create')} className="mt-4">
+        <Separator />
+
+        {bookings.data.length === 0 ? (
+          <Card>
+            <CardContent className="flex flex-col items-center justify-center py-12">
+              <Package className="h-12 w-12 text-muted-foreground mb-4" />
+              <p className="text-lg font-medium">No bookings found</p>
+              <p className="text-muted-foreground mb-4">
+                You haven't created any collection bookings yet.
+              </p>
+              <Button onClick={() => router.get('/bookings/create')}>
+                <Plus className="mr-2 h-4 w-4" />
                 Create Your First Booking
               </Button>
-            </div>
-          ) : (
-            <div className="mt-4 space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {bookings.data.map((booking) => (
-                  <div key={booking.id} className="bg-white border rounded-xl shadow-md p-4">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="text-lg font-semibold">{booking.practice.name}</h3>
-                        <p className="text-sm text-gray-600">{booking.practice.address}</p>
-                      </div>
-                      <span className={`text-xs px-2 py-1 rounded font-medium ${getStatusColor(booking.status)}`}>
-                        {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
-                      </span>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {bookings.data.map((booking) => (
+              <Card key={booking.id} className="hover:shadow-lg transition-shadow">
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <CardTitle className="text-lg">{booking.practice.name}</CardTitle>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {booking.practice.address}
+                      </p>
                     </div>
-                    <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-                      <div>
-                        <p className="text-sm font-medium text-gray-500">Pickup Date</p>
-                        <p className="text-sm">{new Date(booking.pickup_date).toLocaleDateString()}</p>
+                    <Badge variant={getStatusVariant(booking.status)}>
+                      {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                    </Badge>
+                  </div>
+                </CardHeader>
+                
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <div className="flex items-center text-sm text-muted-foreground">
+                        <Calendar className="mr-2 h-3 w-3" />
+                        Pickup Date
                       </div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-500">Pickup Time</p>
-                        <p className="text-sm">{booking.pickup_time}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-500">Waste Type</p>
-                        <p className="text-sm">{wasteTypeLabels[booking.waste_type as keyof typeof wasteTypeLabels]}</p>
-                      </div>
+                      <p className="text-sm font-medium">
+                        {new Date(booking.pickup_date).toLocaleDateString()}
+                      </p>
                     </div>
-                    <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                      <div>
-                        <p className="text-sm font-medium text-gray-500">Estimated Weight</p>
-                        <p className="text-sm">{booking.estimated_weight} kg</p>
+                    <div className="space-y-1">
+                      <div className="flex items-center text-sm text-muted-foreground">
+                        <Clock className="mr-2 h-3 w-3" />
+                        Pickup Time
                       </div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-500">Created</p>
-                        <p className="text-sm">{new Date(booking.created_at).toLocaleDateString()}</p>
-                      </div>
+                      <p className="text-sm font-medium">{booking.pickup_time}</p>
                     </div>
-                    {booking.special_instructions && (
-                      <div className="mb-4">
-                        <p className="text-sm font-medium text-gray-500">Special Instructions</p>
-                        <p className="text-sm">{booking.special_instructions}</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <div className="flex items-center text-sm text-muted-foreground">
+                        <Package className="mr-2 h-3 w-3" />
+                        Waste Type
                       </div>
-                    )}
-                    <div className="flex space-x-2 mt-4">
-                      <Link href={route('bookings.show', booking.id)} className="text-indigo-600 hover:text-indigo-900">
-                        <Eye className="h-4 w-4" />
-                      </Link>
+                      <p className="text-sm font-medium">
+                        {wasteTypeLabels[booking.waste_type as keyof typeof wasteTypeLabels]}
+                      </p>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex items-center text-sm text-muted-foreground">
+                        <Weight className="mr-2 h-3 w-3" />
+                        Est. Weight
+                      </div>
+                      <p className="text-sm font-medium">{booking.estimated_weight} kg</p>
+                    </div>
+                  </div>
+
+                  {booking.special_instructions && (
+                    <div className="space-y-1">
+                      <p className="text-sm text-muted-foreground">Special Instructions</p>
+                      <p className="text-sm">{booking.special_instructions}</p>
+                    </div>
+                  )}
+
+                  <Separator />
+
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs text-muted-foreground">
+                      Created {new Date(booking.created_at).toLocaleDateString()}
+                    </p>
+                    
+                    <div className="flex items-center space-x-2">
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button variant="ghost" size="sm" asChild>
+                              <Link href={route('bookings.show', booking.id)}>
+                                <Eye className="h-4 w-4" />
+                              </Link>
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>View booking details</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+
                       {['pending', 'confirmed'].includes(booking.status) && (
-                        <>
-                          <Link href={route('bookings.edit', booking.id)} className="text-green-600 hover:text-green-900">
-                            <Edit className="h-4 w-4" />
-                          </Link>
-                          <button onClick={() => handleDelete(booking.id)} className="text-red-600 hover:text-red-900">
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem asChild>
+                              <Link href={route('bookings.edit', booking.id)}>
+                                <Edit className="mr-2 h-4 w-4" />
+                                Edit Booking
+                              </Link>
+                            </DropdownMenuItem>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <DropdownMenuItem 
+                                  onSelect={(e) => e.preventDefault()}
+                                  className="text-destructive focus:text-destructive"
+                                >
+                                  <Trash2 className="mr-2 h-4 w-4" />
+                                  Cancel Booking
+                                </DropdownMenuItem>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Cancel Booking</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    Are you sure you want to cancel this booking? This action cannot be undone.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Keep Booking</AlertDialogCancel>
+                                  <AlertDialogAction
+                                    onClick={() => handleDelete(booking.id)}
+                                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                    disabled={processingId === booking.id}
+                                  >
+                                    {processingId === booking.id ? 'Cancelling...' : 'Cancel Booking'}
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       )}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
     </AppLayout>
   );
 }

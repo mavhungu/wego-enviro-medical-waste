@@ -28,7 +28,8 @@ export default function Create(){
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    post(route('practices.store')); // ensure this route exists in your Laravel backend
+    post(route('practices.store'));
+    reset();
   };
 
   return (
