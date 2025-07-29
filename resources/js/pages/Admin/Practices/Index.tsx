@@ -13,11 +13,12 @@ import {
   Trash2,
   UserCheck,
   Users,
-  UserX, XCircle
+  UserX, XCircle, SearchX,
+  Hospital
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { useState } from 'react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -96,7 +97,7 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
 
   return (
     <AppSidebarLayout breadcrumbs={breadcrumbs}>
-      <Head title="Users Management" />
+      <Head title="Admin Practice Management" />
         <div className="flex h-full flex-1 flex-col gap-4 p-4">
           <div className="flex items-center justify-between">
             <div>
@@ -109,7 +110,7 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/*<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Total Users</CardTitle>
@@ -139,7 +140,7 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
                 <div className="text-2xl font-bold text-red-600">{0}</div>
               </CardContent>
             </Card>
-          </div>
+          </div>*/}
 
           <Card>
             <CardHeader>
@@ -170,7 +171,7 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
                   </SelectContent>
                 </Select>
 
-                <Button type="submit">Search</Button>
+                <Button type="submit" className={buttonVariants({variant: 'userGradient'})}><SearchX />Search</Button>
               </form>
             </CardContent>
           </Card>
@@ -202,7 +203,6 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
                         Email {getSortIcon('email')}
                       </Button>
                     </TableHead>
-                    <TableHead>Address</TableHead>
                     <TableHead>Phone number</TableHead>
                     <TableHead>Registration number</TableHead>
                     <TableHead>Type</TableHead>
@@ -224,11 +224,17 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
                     <TableRow key={practice.id}>
                       <TableCell className="font-medium">
                         <div className="flex items-center gap-2">
-                          {practice.name}
+                          <div>
+                            <div className="text-sm font-medium text-gray-900">
+                                {practice.name}
+                            </div>
+                            <div className="text-sm text-gray-500">
+                                {practice.address}
+                            </div>
+                        </div>
                         </div>
                       </TableCell>
                       <TableCell>{practice.email}</TableCell>
-                      <TableCell>{practice.address}</TableCell>
                       <TableCell>{practice.phone}</TableCell>
                       <TableCell>{practice.registration_number}</TableCell>
                       <TableCell>{practice.type}</TableCell>
@@ -272,6 +278,18 @@ export default function Index({practices, filters}: UsersIndexProps & { practice
                       </TableCell>
                     </TableRow>
                   ))}
+                  {practices.data.length === 0 && (
+                      <TableRow>
+                        <TableCell colSpan={7} className="py-8">
+                          <div className="flex flex-col items-center justify-center">
+                            <Hospital className="h-12 w-12 text-muted-foreground" />
+                            <p className="mt-2 text-sm text-muted-foreground">
+                              No {status === 'all' ? 'practice' : status + ' practice'} found
+                            </p>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    )}
                 </TableBody>
               </Table>
 

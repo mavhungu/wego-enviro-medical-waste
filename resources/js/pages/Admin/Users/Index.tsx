@@ -14,6 +14,7 @@ import {
   Search,
   Trash2,
   UserCheck,
+  UserPlus2,
   Users,
   UserX
 } from 'lucide-react';
@@ -271,6 +272,18 @@ export default function Index({users, filters, stats}: UsersIndexProps & { users
                       </TableCell>
                     </TableRow>
                   ))}
+                    {users.data.length === 0 && (
+                      <TableRow>
+                        <TableCell colSpan={7} className="py-8">
+                          <div className="flex flex-col items-center justify-center">
+                            <UserPlus2 className="h-12 w-12 text-muted-foreground" />
+                            <p className="mt-2 text-sm text-muted-foreground">
+                              No {status === 'all' ? 'users' : status + ' users'} found
+                            </p>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    )}
                 </TableBody>
               </Table>
 
