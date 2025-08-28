@@ -304,6 +304,11 @@ public function index(Request $request)
         return $this->markCollected($booking);
     }
 
+    public function markAsCollected(Booking $booking) : RedirectResponse
+    {
+        return $this->markCollected($booking);
+    }
+
     /**
      * Cancel a booking
      */
