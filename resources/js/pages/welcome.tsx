@@ -347,18 +347,18 @@ export default function Welcome() {
             </div>
 
             {/* CTA Section */}
-            <div className="mt-16 px-4 text-center">
+            {/* <div className="mt-16 px-4 text-center">
               <div className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-white/50 bg-white/70 p-6 shadow-lg backdrop-blur-sm sm:flex-row sm:justify-between sm:gap-8 sm:p-8 dark:border-gray-800/50 dark:bg-gray-900/50">
                 <div className="text-center sm:text-left">
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">Ready to ensure compliance?</h3>
-                  {/* <p className="text-gray-600 dark:text-gray-300">Join 500+ satisfied healthcare facilities</p> */}
+                  <p className="text-gray-600 dark:text-gray-300">Join 500+ satisfied healthcare facilities</p>
                 </div>
                 <Link href={route('register')}
                   className="rounded-xl bg-gradient-to-r from-blue-600 to-green-600 px-6 py-3 font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-200 hover:from-blue-700 hover:to-green-700 hover:shadow-xl">
                   Start Free Consultation
                 </Link>
               </div>
-            </div>
+            </div> */}
           </div>
         </section>
 
