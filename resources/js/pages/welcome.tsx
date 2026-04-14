@@ -92,7 +92,7 @@ export default function Welcome() {
           <div className="mx-auto max-w-7xl px-6 py-4 lg:px-8" ref={menuRef}>
             <nav className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <img src="/logo.png" className="h-8 w-8" alt="Logo" />
+                <img src="/we_logo.png" className="h-8 w-8" alt="wego-logo" />
                 <span className="text-lg font-semibold text-gray-900 dark:text-white">Wego Enviro Solutions</span>
               </div>
 
@@ -430,7 +430,7 @@ export default function Welcome() {
               <div className="lg:col-span-2">
                 <div className="mb-4 flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg">
-                    <img src="/logo.png" className="size-auto fill-current" />
+                    <img src="/we_logo.png" className="size-auto fill-current" />
                   </div>
                   <span className="text-xl font-bold text-gray-900 dark:text-white">Wego Enviro Solutions</span>
                 </div>
