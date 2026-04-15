@@ -179,7 +179,7 @@ export default function Welcome() {
                 </h1>
 
                 <p className="mb-8 text-xl leading-relaxed text-gray-600 dark:text-gray-300">
-                  Trusted by 500+ healthcare facilities for safe, compliant medical waste disposal. Protect your patients, staff, and community with
+                  Trusted by healthcare facilities for safe, compliant medical waste disposal. Protect your patients, staff, and community with
                   our certified collection services.
                 </p>
 
