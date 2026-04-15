@@ -11,6 +11,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+
     protected $appends = ['active_users_today'];
 
     /**
@@ -19,9 +20,9 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password','role','is_active','avatar', 'phone', 'address'
+      'name',
+      'email',
+      'password','role','is_active','avatar', 'phone', 'address'
     ];
 
     /**
@@ -30,8 +31,8 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $hidden = [
-        'password',
-        'remember_token',
+      'password',
+      'remember_token',
     ];
 
     /**
@@ -41,30 +42,30 @@ class User extends Authenticatable
      */
     protected function casts(): array
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'is_active'=> 'boolean',
-        ];
+      return [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'is_active'=> 'boolean',
+      ];
     }
 
     public function practices()
     {
-        return $this->hasMany(Practice::class);
+      return $this->hasMany(Practice::class);
     }
 
     public function bookings()
     {
-        return $this->hasMany(Booking::class);
+      return $this->hasMany(Booking::class);
     }
 
     public function isAdmin()
     {
-        return $this->role === 'admin';
+      return $this->role === 'admin';
     }
 
     public function getActiveUsersTodayAttribute()
     {
-        return User::whereDate('last_seen_at', today())->count();
+      return User::whereDate('last_seen_at', today())->count();
     }
 }

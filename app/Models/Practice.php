@@ -7,24 +7,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class Practice extends Model
 {
-    use HasFactory;
+  use HasFactory;
 
-    protected $fillable = [
-        'user_id', 'name', 'registration_number', 'address', 
-        'phone', 'email', 'type', 'is_active'
-    ];
+  protected $fillable = [
+    'user_id', 'name', 'registration_number', 'address',
+    'phone', 'email', 'type', 'is_active'
+  ];
 
-    protected $casts = [
-        'is_active' => 'boolean',
-    ];
+  protected $casts = [
+    'is_active' => 'boolean',
+  ];
 
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+  public function user()
+  {
+    return $this->belongsTo(User::class);
+  }
 
-    public function bookings()
-    {
-        return $this->hasMany(Booking::class);
-    }
+  public function bookings()
+  {
+    return $this->hasMany(Booking::class);
+  }
 }

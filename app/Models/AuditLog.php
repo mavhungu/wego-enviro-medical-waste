@@ -27,9 +27,9 @@ class AuditLog extends Model
         'tags',
         'description',
         'action',
-        'table_name', 
+        'table_name',
         'user_email',
-       
+
     ];
 
     protected $casts = [
@@ -86,112 +86,112 @@ class AuditLog extends Model
     // Accessors
     public function getEventBadgeAttribute(): string
     {
-        $badges = [
-            'created' => 'bg-green-100 text-green-800',
-            'updated' => 'bg-blue-100 text-blue-800',
-            'deleted' => 'bg-red-100 text-red-800',
-            'viewed' => 'bg-gray-100 text-gray-800',
-            'login' => 'bg-purple-100 text-purple-800',
-            'logout' => 'bg-orange-100 text-orange-800',
-        ];
+      $badges = [
+        'created' => 'bg-green-100 text-green-800',
+        'updated' => 'bg-blue-100 text-blue-800',
+        'deleted' => 'bg-red-100 text-red-800',
+        'viewed' => 'bg-gray-100 text-gray-800',
+        'login' => 'bg-purple-100 text-purple-800',
+        'logout' => 'bg-orange-100 text-orange-800',
+      ];
 
-        return $badges[$this->event] ?? 'bg-gray-100 text-gray-800';
+      return $badges[$this->event] ?? 'bg-gray-100 text-gray-800';
     }
 
     public function getModelNameAttribute(): string
     {
-        if ($this->auditable_type) {
-            return class_basename($this->auditable_type);
-        }
-        
-        return 'Unknown';
+      if ($this->auditable_type) {
+        return class_basename($this->auditable_type);
+      }
+
+      return 'Unknown';
     }
 
     public function getUserNameAttribute(): string
     {
-        return $this->user ? $this->user->name : 'System';
+      return $this->user ? $this->user->name : 'System';
     }
 
     // Helper methods
     public function getChangedFields(): array
     {
-        if (!$this->old_values || !$this->new_values) {
-            return [];
-        }
+      if (!$this->old_values || !$this->new_values) {
+        return [];
+      }
 
-        $changed = [];
-        foreach ($this->new_values as $field => $newValue) {
-            $oldValue = $this->old_values[$field] ?? null;
-            if ($oldValue != $newValue) {
-                $changed[$field] = [
-                    'old' => $oldValue,
-                    'new' => $newValue,
-                ];
-            }
+      $changed = [];
+      foreach ($this->new_values as $field => $newValue) {
+        $oldValue = $this->old_values[$field] ?? null;
+        if ($oldValue != $newValue) {
+          $changed[$field] = [
+            'old' => $oldValue,
+            'new' => $newValue,
+          ];
         }
+      }
 
-        return $changed;
+      return $changed;
     }
 
     public function getFormattedChangesAttribute(): string
     {
-        $changes = $this->getChangedFields();
-        
-        if (empty($changes)) {
-            return 'No changes recorded';
-        }
+      $changes = $this->getChangedFields();
 
-        $formatted = [];
-        foreach ($changes as $field => $values) {
-            $formatted[] = ucfirst(str_replace('_', ' ', $field)) . 
-                          ': "' . ($values['old'] ?? 'null') . '" → "' . 
-                          ($values['new'] ?? 'null') . '"';
-        }
+      if (empty($changes)) {
+        return 'No changes recorded';
+      }
 
-        return implode(', ', $formatted);
+      $formatted = [];
+      foreach ($changes as $field => $values) {
+        $formatted[] = ucfirst(str_replace('_', ' ', $field)) .
+          ': "' . ($values['old'] ?? 'null') . '" → "' .
+          ($values['new'] ?? 'null') . '"';
+      }
+
+      return implode(', ', $formatted);
     }
 
     // Static helper methods
     public static function logActivity(
-        string $event,
-        Model $model,
-        ?array $oldValues = null,
-        ?array $newValues = null,
-        ?string $description = null,
-        ?array $tags = null
+      string $event,
+      Model $model,
+      ?array $oldValues = null,
+      ?array $newValues = null,
+      ?string $description = null,
+      ?array $tags = null
     ): self {
-        return static::create([
-            'user_id' => auth()->id(),
-            'event' => $event,
-            'auditable_type' => get_class($model),
-            'auditable_id' => $model->id,
-            'old_values' => $oldValues,
-            'new_values' => $newValues,
-            'ip_address' => request()->ip(),
-            'user_agent' => request()->userAgent(),
-            'url' => request()->fullUrl(),
-            'http_method' => request()->method(),
-            'tags' => $tags,
-            'description' => $description,
-        ]);
+      return static::create([
+        'user_id' => auth()->id(),
+        'event' => $event,
+        'auditable_type' => get_class($model),
+        'auditable_id' => $model->id,
+        'old_values' => $oldValues,
+        'new_values' => $newValues,
+        'ip_address' => request()->ip(),
+        'user_agent' => request()->userAgent(),
+        'url' => request()->fullUrl(),
+        'http_method' => request()->method(),
+        'tags' => $tags,
+        'description' => $description,
+      ]);
     }
 
     public static function logUserAction(
-        string $event,
-        ?string $description = null,
-        ?array $data = null
+      string $event,
+      ?string $description = null,
+      ?array $data = null
     ): self {
-        return static::create([
-            'user_id' => auth()->id(),
-            'event' => $event,
-            'auditable_type' => User::class,
-            'auditable_id' => auth()->id(),
-            'new_values' => $data,
-            'ip_address' => request()->ip(),
-            'user_agent' => request()->userAgent(),
-            'url' => request()->fullUrl(),
-            'http_method' => request()->method(),
-            'description' => $description,
-        ]);
+      return static::create([
+        'user_id' => auth()->id(),
+        'event' => $event,
+        'auditable_type' => User::class,
+        'auditable_id' => auth()->id(),
+        'new_values' => $data,
+        'ip_address' => request()->ip(),
+        'user_agent' => request()->userAgent(),
+        'url' => request()->fullUrl(),
+        'http_method' => request()->method(),
+        'description' => $description,
+      ]);
     }
 }
