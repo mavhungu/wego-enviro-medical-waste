@@ -6,6 +6,9 @@ use App\Models\Booking;
 use App\Models\Practice;
 use App\Policies\BookingPolicy;
 use App\Policies\PracticePolicy;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\URL;
 
@@ -29,6 +32,11 @@ class AppServiceProvider extends ServiceProvider
    */
   public function boot(): void
   {
+    Event::listen(
+      Registered::class,
+      SendEmailVerificationNotification::class,
+    );
+
     if ($this->app->environment('production')) {
       URL::forceScheme('https');
     }
