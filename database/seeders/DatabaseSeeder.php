@@ -21,15 +21,6 @@ class DatabaseSeeder extends Seeder
         'email' => 'test@example.com',
       ]);
 
-      // Create Admin User
-      User::create([
-        'name' => 'Wego Admin',
-        'email' => 'admin@wegoenviro.com',
-        'password' => Hash::make('SecurePass123!'),
-        'role' => 'admin',
-        'is_active' => true,
-      ]);
-
       // Create Test User
 
       $this->call([
